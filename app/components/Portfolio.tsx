@@ -1,28 +1,9 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ExternalLink, Github } from "lucide-react";
-
-const projects = [
-    {
-        title: "E-Commerce Reimagined",
-        description: "A high-performance headless Shopify storefront built with Next.js, resulting in a 40% increase in conversion rate.",
-        tags: ["Next.js", "Tailwind", "Shopify API"],
-        color: "from-blue-500/20 to-purple-500/20"
-    },
-    {
-        title: "FinTech Dashboard",
-        description: "Real-time analytics dashboard for a crypto trading platform with millisecond latency updates and complex data visualization.",
-        tags: ["React", "WebSockets", "D3.js"],
-        color: "from-emerald-500/20 to-teal-500/20"
-    },
-    {
-        title: "AI Writing Assistant",
-        description: "SaaS application leveraging OpenAI to generate marketing copy, featuring a rich text editor and subscription management.",
-        tags: ["Next.js", "OpenAI", "Stripe"],
-        color: "from-orange-500/20 to-red-500/20"
-    }
-];
+import { ExternalLink, Github, ArrowRight } from "lucide-react";
+import Link from "next/link";
+import { projects } from "../data/projects";
 
 export default function Portfolio() {
     return (
@@ -53,12 +34,12 @@ export default function Portfolio() {
                             transition={{ duration: 0.6, delay: index * 0.1 }}
                             className="group rounded-3xl overflow-hidden glass hover:border-white/20 transition-all flex flex-col h-full"
                         >
-                            <div className={`aspect-video w-full bg-gradient-to-tr ${project.color} relative overflow-hidden flex items-center justify-center`}>
+                            <Link href={`/case-studies/${project.slug}`} className={`aspect-video w-full bg-gradient-to-tr ${project.color} relative overflow-hidden flex items-center justify-center cursor-pointer`}>
                                 <div className="absolute inset-0 bg-background/20 group-hover:bg-transparent transition-colors duration-500" />
                                 <div className="w-16 h-16 rounded-full bg-white/5 backdrop-blur-md flex items-center justify-center shadow-2xl group-hover:scale-110 transition-transform duration-500">
                                     <ExternalLink className="w-6 h-6 text-white/50 group-hover:text-white transition-colors" />
                                 </div>
-                            </div>
+                            </Link>
                             <div className="p-8 flex flex-col flex-grow">
                                 <h4 className="text-2xl font-bold mb-3">{project.title}</h4>
                                 <p className="text-white/60 mb-6 text-sm leading-relaxed flex-grow">
@@ -72,11 +53,11 @@ export default function Portfolio() {
                                     ))}
                                 </div>
                                 <div className="flex items-center gap-4 border-t border-white/5 pt-6 mt-auto">
-                                    <a href="#" className="text-sm font-semibold text-white/80 hover:text-primary transition-colors flex items-center gap-2">
-                                        <ExternalLink className="w-4 h-4" /> Live Demo
-                                    </a>
-                                    <a href="#" className="text-sm font-semibold text-white/80 hover:text-white transition-colors flex items-center gap-2">
-                                        <Github className="w-4 h-4" /> Source
+                                    <Link href={`/case-studies/${project.slug}`} className="text-sm font-bold text-white/90 hover:text-primary transition-colors flex items-center gap-2">
+                                        Read Case Study <ArrowRight className="w-4 h-4" />
+                                    </Link>
+                                    <a href="#" className="text-sm font-semibold text-white/40 hover:text-white transition-colors flex items-center gap-2 ml-auto">
+                                        <ExternalLink className="w-4 h-4" /> Demo
                                     </a>
                                 </div>
                             </div>
