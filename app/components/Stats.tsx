@@ -1,13 +1,45 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useEffect, useRef } from "react";
+import { motion, useInView, useMotionValue, useSpring } from "framer-motion";
 
 const stats = [
-    { label: "Projects Completed", value: "50+" },
-    { label: "Happy Clients", value: "30+" },
-    { label: "Years Experience", value: "5+" },
-    { label: "Lines of Code", value: "1M+" },
+    { label: "Projects Completed", value: 50, suffix: "+" },
+    { label: "Happy Clients", value: 30, suffix: "+" },
+    { label: "Years Experience", value: 5, suffix: "+" },
+    { label: "Lines of Code", value: 100, suffix: "K+" },
 ];
+
+function Counter({ value, suffix }: { value: number; suffix: string }) {
+    const ref = useRef<HTMLSpanElement>(null);
+    const inView = useInView(ref, { once: true, margin: "-50px" });
+    const motionValue = useMotionValue(0);
+    const springValue = useSpring(motionValue, {
+        duration: 2500,
+        bounce: 0,
+    });
+
+    useEffect(() => {
+        if (inView) {
+            motionValue.set(value);
+        }
+    }, [inView, motionValue, value]);
+
+    useEffect(() => {
+        return springValue.on("change", (latest) => {
+            if (ref.current) {
+                ref.current.textContent = Intl.NumberFormat("en-US", { maximumFractionDigits: 0 }).format(latest);
+            }
+        });
+    }, [springValue]);
+
+    return (
+        <span className="inline-flex items-center justify-center">
+            <span ref={ref}>0</span>
+            <span>{suffix}</span>
+        </span>
+    );
+}
 
 export default function Stats() {
     return (
@@ -24,7 +56,7 @@ export default function Stats() {
                             className="text-center px-4"
                         >
                             <div className="text-4xl md:text-5xl font-extrabold text-white mb-2 tracking-tight">
-                                {stat.value}
+                                <Counter value={stat.value} suffix={stat.suffix} />
                             </div>
                             <div className="text-sm font-medium text-white/50 uppercase tracking-widest">
                                 {stat.label}
